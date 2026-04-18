@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Kinal | Gestión de Usuarios</title>
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --accent-gold: #c5a059;
+            --neutral-light: #fdfdfd;
+            --success: #28a745;
+            --danger: #d9534f;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--neutral-light);
+            color: var(--primary-dark);
+        }
+
+        nav {
+            background-color: var(--primary-dark);
+            padding: 1.2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav .logo {
+            color: var(--accent-gold);
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav .nav-links a {
+            color: var(--neutral-light);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        nav .nav-links a:hover { color: var(--accent-gold); }
+
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        /* --- Estilos del Buscador --- */
+        .search-container {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 250px;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .btn-search {
+            background-color: var(--primary-dark);
+            color: var(--accent-gold);
+            border: none;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn-search:hover {
+            background-color: #333;
+        }
+        /* ---------------------------- */
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        table { width: 100%; border-collapse: collapse; background: white; }
+        thead { background-color: var(--primary-dark); color: var(--accent-gold); }
+        th { padding: 18px; text-transform: uppercase; font-size: 0.75rem; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; vertical-align: middle; }
+        tr:hover { background-color: #f9f9f9; }
+
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
+        .status-active { color: var(--success); border: 1px solid var(--success); }
+        .status-inactive { color: var(--danger); border: 1px solid var(--danger); }
+
+        .btn-group { display: flex; gap: 8px; }
+        .btn {
+            padding: 8px 14px;
+            text-decoration: none;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-edit { border: 1px solid var(--primary-dark); color: var(--primary-dark); }
+        .btn-edit:hover { background: var(--primary-dark); color: var(--accent-gold); }
+        .btn-delete { border: 1px solid var(--danger); color: var(--danger); }
+        .btn-delete:hover { background: var(--danger); color: white; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Boutique Kinal</div>
+    <div class="nav-links">
+        <a th:href="@{/home}">Inicio</a>
+        <a th:href="@{/usuarios/register}">Registrar Nuevo</a>
+        <a th:href="@{/productos/tabla}">Inventario</a>
+        <a th:href="@{/clientes/tabla}" style="color: var(--accent-gold);">Clientes</a>
+        <a th:href="@{/venta/tabla}" style="color: var(--accent-gold);">Ventas</a>
+        <a th:href="@{/detalles/tabla}" style="color: var(--accent-gold);">Detalle ventas</a>
+
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Listado de Usuarios Registrados</h1>
+
+    <div class="search-container">
+        <form th:action="@{/usuarios/tabla}" method="get" class="search-form">
+            <input type="text" name="buscar" th:value="${buscar}"
+                   class="search-input" placeholder="Buscar por nombre...">
+            <button type="submit" class="btn-search">Buscar</button>
+            <a th:href="@{/usuarios/tabla}" class="btn btn-edit" style="padding: 10px;">Limpiar</a>
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Nombre Completo</th>
+                <th>Edad</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="u : ${usuarios}">
+                <td th:text="${u.idUsuario}"></td>
+                <td th:text="${u.username}" style="font-weight: bold; color: #555;"></td>
+                <td th:text="${u.nombreUsuario + ' ' + u.apellidoUsuario}"></td>
+                <td th:text="${u.edadUsuario}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.rol}"></td>
+                <td>
+    <span th:if="${u.estado != null}"
+          th:class="${u.estado ? 'badge status-active' : 'badge status-inactive'}"
+          th:text="${u.estado ? 'Activo' : 'Inactivo'}">
+    </span>
+                    <span th:if="${u.estado == null}" class="badge status-inactive">N/A</span>
+                </td>
+                <td>
+                    <div class="btn-group">
+                        <a class="btn btn-edit" th:href="@{/usuarios/editar/{id}(id=${u.idUsuario})}">Editar</a>
+                        <a class="btn btn-delete" th:href="@{/usuarios/eliminar/{id}(id=${u.idUsuario})}"
+                           onclick="return confirm('¿Eliminar usuario?')">Eliminar</a>
+                    </div>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(usuarios)}">
+                <td colspan="8" style="text-align: center; padding: 30px; color: #999;">
+                    No se encontraron usuarios que coincidan con la búsqueda.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

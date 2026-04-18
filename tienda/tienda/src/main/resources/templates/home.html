@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Boutique Kinal | Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #121212;
+            --light: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+        .navbar {
+            background: var(--dark);
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        /* Botón especial para Admin */
+        .nav-admin {
+            border: 1px solid var(--gold);
+            padding: 0.5rem 1rem;
+            color: var(--gold) !important;
+            border-radius: 2px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .nav-admin:hover {
+            background: var(--gold);
+            color: var(--dark) !important;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .hero {
+            height: 80vh; /* Aumentado ligeramente para el nuevo botón */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+                        url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #666;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .user-info {
+            background: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .user-info strong {
+            color: var(--gold);
+        }
+
+        .btn-logout {
+            margin-top: 3rem;
+            color: #888;
+            text-decoration: underline;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a th:href="@{/home}" class="logo">BOUTIQUE KINAL</a>
+
+    <div class="nav-links">
+        <a th:href="@{/home}" class="nav-link">Colección</a>
+
+        <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+           th:href="@{/usuarios/tabla}"
+           class="nav-link nav-admin">
+            GESTIÓN ADMINISTRADOR
+        </a>
+
+        <span class="nav-link" style="color: #555;">|</span>
+
+        <span class="nav-link" style="color: var(--gold);" sec:authentication="name">Usuario</span>
+
+        <form th:action="@{/logout}" method="post" style="display: inline;">
+            <button type="submit" class="nav-link" style="background:none; border:none; cursor:pointer;">Cerrar Sesión</button>
+        </form>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>ELEGANCIA & ESTILO</h1>
+    <p>Bienvenido a la experiencia Boutique Kinal. Donde la moda se encuentra con la sofisticación en cada detalle.</p>
+
+    <a th:href="@{/catalogo}" class="nav-admin">
+        VER NUESTROS PRODUCTOS
+    </a>
+
+    <div class="user-info" style="margin-top: 3rem;">
+        Has iniciado sesión como: <strong sec:authentication="name">Nombre</strong> |
+        Rol: <strong>
+        <span th:if="${#authorization.expression('hasRole(''ADMIN'')')}">ADMINISTRADOR</span>
+        <span th:unless="${#authorization.expression('hasRole(''ADMIN'')')}">CLIENTE ESPECIAL</span>
+    </strong>
+    </div>
+
+    <a th:href="@{/logout}" class="btn-logout">Finalizar sesión de forma segura</a>
+</div>
+
+</body>
+</html>

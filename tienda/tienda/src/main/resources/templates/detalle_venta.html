@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Boutique Kinal | Detalle Venta</title>
+    <style>
+        :root { --primary: #1a1a1a; --gold: #c5a059; }
+        body { font-family: sans-serif; background: #fdfdfd; margin: 0; }
+        nav { background: var(--primary); padding: 1rem 10%; display: flex; justify-content: space-between; }
+        nav a { color: white; text-decoration: none; margin-left: 15px; font-size: 0.8rem; }
+        .container { max-width: 1000px; margin: 3rem auto; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        th { background: var(--primary); color: var(--gold); padding: 12px; text-align: left; }
+        td { padding: 12px; border-bottom: 1px solid #eee; }
+    </style>
+</head>
+<body>
+<nav>
+    <div style="color: var(--gold); font-weight: bold;">BOUTIQUE KINAL</div>
+    <div>
+        <a th:href="@{/home}">Inicio</a>
+        <a th:href="@{/venta/tabla}" style="color: var(--accent-gold);">Ventas</a>
+        <a th:href="@{/detalles/tabla}" style="color: var(--gold);">Detalles</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Detalles de Artículos Vendidos</h1>
+    <table>
+        <thead>
+        <tr>
+            <th>ID Detalle</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio Unit.</th>
+            <th>Subtotal</th>
+            <th>Venta ID</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="d : ${detalles}">
+            <td th:text="${d.codigoDetalleVenta}"></td>
+            <td th:text="${d.producto?.nombreProducto ?: 'Producto no encontrado'}"></td>
+            <td th:text="${d.cantidad}"></td>
+            <td th:text="${'Q' + d.precioUnitario}"></td>
+            <td th:text="${'Q' + d.subtotal}"></td>
+            <td th:text="${d.venta?.codigoVenta}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

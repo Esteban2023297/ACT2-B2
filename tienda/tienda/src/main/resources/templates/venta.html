@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Kinal | Gestión de Ventas</title>
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+            --accent-gold: #c5a059;
+            --neutral-light: #fdfdfd;
+        }
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background-color: var(--neutral-light); }
+        nav { background-color: var(--primary-dark); padding: 1.2rem 10%; display: flex; justify-content: space-between; align-items: center; }
+        nav .logo { color: var(--accent-gold); font-weight: bold; text-transform: uppercase; }
+        nav .nav-links a { color: var(--neutral-light); text-decoration: none; font-size: 0.8rem; margin-left: 20px; }
+        .container { max-width: 1200px; margin: 4rem auto; padding: 0 2rem; }
+        h1 { text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+        .table-container { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background-color: var(--primary-dark); color: var(--accent-gold); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #f0f0f0; }
+        tr:hover { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Boutique Kinal</div>
+    <div class="nav-links">
+        <a th:href="@{/home}">Inicio</a>
+        <a th:href="@{/usuarios/tabla}">Usuarios</a>
+        <a th:href="@{/productos/tabla}">Inventario</a>
+        <a th:href="@{/ventas/tabla}" style="color: var(--accent-gold);">Ventas</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h1>Listado de Ventas Realizadas</h1>
+
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>Código Venta</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Vendedor</th>
+                <th>Total</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="v : ${ventas}">
+                <td th:text="${v.codigoVenta}"></td>
+
+                <td th:text="${#dates.format(v.fechaVenta, 'dd/MM/yyyy')}"></td>
+
+                <td th:text="${v.cliente?.nombreCliente ?: 'N/A'}"></td>
+                <td th:text="${v.usuario?.nombreUsuario ?: 'N/A'}"></td>
+
+                <td th:text="${'Q' + v.total}"></td>
+
+                <td>
+                    <a th:href="@{/ventas/eliminar/{id}(id=${v.codigoVenta})}"
+                       style="color: #d9534f; text-decoration: none; font-weight: bold;"
+                       onclick="return confirm('¿Eliminar registro de venta?')">Eliminar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
