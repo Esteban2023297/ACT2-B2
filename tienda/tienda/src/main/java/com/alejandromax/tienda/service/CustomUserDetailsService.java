@@ -27,7 +27,6 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .findFirst()
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado con email: " + email));
 
-        // Esto transforma "administrador" en "ROLE_ADMIN"
         String nombreRol = "ROLE_" + usuario.getRol().toUpperCase();
 
         return new User(

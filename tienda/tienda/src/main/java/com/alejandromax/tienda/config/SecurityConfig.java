@@ -16,12 +16,10 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/usuarios/register", "/usuarios/guardar", "/css/**", "/js/**", "/img/**").permitAll()
-                        .requestMatchers("/catalogo").authenticated()
-                        .requestMatchers("/usuarios/tabla/**", "/usuarios/eliminar/**", "/usuarios/editar/**").hasRole("ADMIN")
-                        .requestMatchers("/productos/tabla/**").hasRole("ADMIN")
-                        .requestMatchers("/clientes/**").hasRole("ADMIN")
-                        .requestMatchers("/ventas/**").hasRole("ADMIN")
-                        .requestMatchers("/detalles/**").hasRole("ADMIN")
+                        .requestMatchers("/usuarios/tabla/**").hasAnyRole("ADMIN", "OPERADOR")
+                        .requestMatchers("/usuarios/eliminar/**", "/usuarios/editar/**").hasRole("ADMIN")
+                        .requestMatchers("/productos/tabla/**", "/productos/editar/**").hasAnyRole("ADMIN", "VENDEDOR")
+                        .requestMatchers("/clientes/**", "/ventas/**", "/detalles/**").hasRole("ADMIN")
 
                         .anyRequest().authenticated()
                 )
@@ -43,7 +41,6 @@ public class SecurityConfig {
 
         return http.build();
     }
-
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();

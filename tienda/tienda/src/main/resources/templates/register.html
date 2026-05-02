@@ -51,12 +51,14 @@
             <label>Contraseña</label>
             <input type="password" th:field="*{password}" th:required="${usuario.idUsuario == null}" placeholder="••••••••">
         </div>
-
         <div>
             <label>Rol de Acceso</label>
             <select th:field="*{rol}">
-                <option value="USER">Cliente Especial</option>
-                <option value="ADMIN">Administrador</option>
+                <option value="ROLE_CLIENTE">Cliente</option>
+                <option value="ROLE_VENDEDOR">Vendedor</option>
+                <option value="ROLE_OPERADOR">Operador</option>
+                <option value="ROLE_PROVEEDOR">Proveedor</option>
+                <option value="ROLE_ADMIN">Administrador</option>
             </select>
         </div>
 
